@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1S-MambaMatch | Skin Lesion Segmentation</title>
+  <meta name="description" content="1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/flow.css">
+</head>
+<body>
+  <main>
+    <section class="hero hero-head">
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <h1 class="title is-2 publication-title">
+            1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation
+          </h1>
+          <div class="publication-authors">
+            <span class="author-block">
+              <a href="https://github.com/vietthanh2710" target="_blank" rel="noopener">Viet-Thanh Nguyen</a>,
+            </span>
+            <span class="author-block">Gia-Bao Truong,</span>
+            <span class="author-block">
+              <a href="mailto:truong.phamvan@hust.edu.vn">Van-Truong Pham</a><sup>*</sup>,
+            </span>
+            <span class="author-block">
+              <a href="mailto:thao.tranthi@hust.edu.vn">Thi-Thao Tran</a><sup>*</sup>
+            </span>
+          </div>
+          <div class="publication-affiliations">
+            Department of Automation Engineering, School of Electrical and Electronic Engineering,<br>
+            Hanoi University of Science and Technology, Vietnam
+          </div>
+          <p class="corresponding-note"><sup>*</sup> Corresponding authors</p>
+          <p class="venue">
+            <em>Biomedical Signal Processing and Control</em>, Volume 119 (2026), Article 109875
+          </p>
+
+          <div class="publication-links">
+            <a class="button is-dark is-rounded" href="https://doi.org/10.1016/j.bspc.2026.109875" target="_blank" rel="noopener">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+            <a class="button is-dark is-rounded" href="https://github.com/vietthanh2710/1S-MambaMatch" target="_blank" rel="noopener">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>Code</span>
+            </a>
+            <a class="button is-dark is-rounded" href="#bibtex">
+              <span class="icon"><i class="fas fa-quote-right"></i></span>
+              <span>Cite</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container is-max-desktop">
+        <figure class="image teaser">
+          <img src="static/images/teaser.jpg" alt="Overview of the 1S-MambaMatch framework and Multi-input Visual State Space (MIVSS) bottleneck">
+          <figcaption>
+            Overview of 1S-MambaMatch: one-shot support–query segmentation with a Multi-input Visual State Space (MIVSS) bottleneck, trained via weak-to-strong consistency on unlabeled images.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content abstract">
+          <p>
+            Annotating skin lesions is costly, which limits fully supervised segmentation.
+            <strong>1S-MambaMatch</strong> combines one-shot learning with semi-supervised consistency regularization:
+            a Multi-input Visual State Space (MIVSS) bottleneck reinforces query features from a support image–mask pair,
+            while an Adaptive Self-supervised Loss learns from unlabeled data.
+            With only <strong>3.7M</strong> parameters, <strong>26.88&nbsp;ms</strong> inference, and <strong>79.5&nbsp;MB</strong> peak memory,
+            it reaches <strong>87.80%</strong> DSC on ISIC&nbsp;2018 (208 labels) and <strong>92.29%</strong> DSC on PH2 (16 labels) at 10% labels,
+            and <strong>89.09%</strong> / <strong>94.52%</strong> DSC at 50% labels.
+          </p>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <div class="highlight-value">3.7M</div>
+            <div class="highlight-label">Parameters</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">26.88 ms</div>
+            <div class="highlight-label">Inference / image</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">79.5 MB</div>
+            <div class="highlight-label">Peak memory</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">87.80%</div>
+            <div class="highlight-label">DSC · ISIC 10% (208)</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">92.29%</div>
+            <div class="highlight-label">DSC · PH2 10% (16)</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">89.09% / 94.52%</div>
+            <div class="highlight-label">DSC · 50% labels</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <p class="section-lead has-text-centered">
+          One support pair guides query segmentation through MIVSS; unlabeled images are trained with weak-to-strong consistency and an Adaptive Self-supervised Loss.
+        </p>
+      </div>
+
+      <div class="flow-wrap">
+        <h3 class="subsection-title">Training flow</h3>
+        <p class="subsection-lead">
+          One training iteration, step by step. Press a step to jump to it, or drag across the bar to scrub.
+        </p>
+        <div id="ssl-flow"></div>
+        <details class="paper-fig-toggle">
+          <summary>Original figure from the paper (Fig. 2)</summary>
+          <figure class="image paper-figure">
+            <img src="static/images/fig2_overview.png" width="1969" height="1753" loading="lazy" alt="Figure 2: Overview of the 1S-MambaMatch pipeline">
+            <figcaption>Fig. 2 — Framework overview: supervised one-shot path and self-supervised consistency path sharing an EMA teacher.</figcaption>
+          </figure>
+        </details>
+      </div>
+
+      <div class="container is-max-desktop">
+        <figure class="image paper-figure">
+          <img src="static/images/fig3_architecture.png" width="1972" height="889" loading="lazy" alt="Figure 3: U-shaped few-shot segmentation architecture">
+          <figcaption>Fig. 3 — U-shaped few-shot model with MIVSS at the bottleneck.</figcaption>
+        </figure>
+      </div>
+
+      <div class="flow-wrap">
+        <h3 class="subsection-title">Inside the MIVSS bottleneck</h3>
+        <p class="subsection-lead">
+          How one support pair reinforces the query feature, including a zoom into the Interleaved Multi-input Selective Scan.
+        </p>
+        <div id="mivss-flow"></div>
+        <details class="paper-fig-toggle">
+          <summary>Original figure from the paper (Fig. 4)</summary>
+          <figure class="image paper-figure">
+            <img src="static/images/fig4a_mivss.png" width="1962" height="1024" loading="lazy" alt="Figure 4a: Multi-input Visual State Space Model bottleneck">
+            <p class="subfig-caption">(a) Multi-input Visual State Space Model bottleneck</p>
+            <img src="static/images/fig4b_imiss.png" width="1980" height="809" loading="lazy" alt="Figure 4b: Interleaved Multi-input Selective Scan">
+            <p class="subfig-caption">(b) Interleaved Multi-input Selective Scan</p>
+            <figcaption>Fig. 4 — MIVSS bottleneck (a) and its core, the Interleaved Multi-input Selective Scan (b).</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Key Results</h2>
+        <p class="section-lead has-text-centered">
+          At 10% labels (208 ISIC&nbsp;2018 / 16 PH2 samples), 1S-MambaMatch leads compared methods;
+          at 50% labels it nearly matches full supervision (89.09% DSC ISIC, 94.52% DSC PH2).
+        </p>
+
+        <figure class="table-figure">
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">10% <span class="count">(208)</span></th><th scope="colgroup" colspan="2">25% <span class="count">(520)</span></th><th scope="colgroup" colspan="2">50% <span class="count">(1037)</span></th></tr>
+                <tr><th scope="col">DSC ↑</th><th scope="col">IoU ↑</th><th scope="col">DSC ↑</th><th scope="col">IoU ↑</th><th scope="col">DSC ↑</th><th scope="col">IoU ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">U-Net</th><td>0.7582</td><td>0.6560</td><td>0.8059</td><td>0.7133</td><td>0.8328</td><td>0.7482</td></tr>
+                <tr><th scope="row">Mamba-UNet</th><td>0.7862</td><td>0.6822</td><td>0.8273</td><td>0.7310</td><td>0.8410</td><td>0.7495</td></tr>
+                <tr class="group-start"><th scope="row">PFENet</th><td>0.8106</td><td>0.7175</td><td>0.8429</td><td>0.7537</td><td>0.8455</td><td>0.7606</td></tr>
+                <tr><th scope="row">SSP</th><td>0.8278</td><td>0.7577</td><td>0.8292</td><td>0.7624</td><td>0.8349</td><td>0.7619</td></tr>
+                <tr><th scope="row">HMNet</th><td>0.8167</td><td>0.7270</td><td>0.8480</td><td>0.7634</td><td>0.8684</td><td>0.7884</td></tr>
+                <tr class="group-start"><th scope="row">Cross Teaching</th><td>0.8192</td><td>0.7350</td><td>0.8376</td><td>0.7546</td><td>0.8374</td><td>0.7564</td></tr>
+                <tr><th scope="row">Semi-Mamba-UNet</th><td>0.8303</td><td>0.7471</td><td>0.8480</td><td>0.7619</td><td>0.8525</td><td>0.7682</td></tr>
+                <tr><th scope="row">FixMatch</th><td>0.8611</td><td>0.7809</td><td>0.8624</td><td>0.7823</td><td>0.8680</td><td>0.7902</td></tr>
+                <tr><th scope="row">UniMatchV2</th><td class="second">0.8676</td><td class="second">0.7887</td><td class="second">0.8714</td><td class="second">0.7933</td><td class="second">0.8746</td><td class="second">0.7985</td></tr>
+                <tr class="group-start ours"><th scope="row" class="best">1S-MambaMatch</th><td class="best">0.8780</td><td class="best">0.8038</td><td class="best">0.8867</td><td class="best">0.8140</td><td class="best">0.8909</td><td class="best">0.8194</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Table 3 — ISIC 2018: DSC and IoU at 10%, 25% and 50% labeled data (number of labeled samples in parentheses). <strong>Bold</strong>: best. <em>Italic</em>: second best.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">10% <span class="count">(16)</span></th><th scope="colgroup" colspan="2">25% <span class="count">(40)</span></th><th scope="colgroup" colspan="2">50% <span class="count">(80)</span></th></tr>
+                <tr><th scope="col">DSC ↑</th><th scope="col">IoU ↑</th><th scope="col">DSC ↑</th><th scope="col">IoU ↑</th><th scope="col">DSC ↑</th><th scope="col">IoU ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">U-Net</th><td>0.7894</td><td>0.6751</td><td>0.8392</td><td>0.7476</td><td>0.8553</td><td>0.7655</td></tr>
+                <tr><th scope="row">Mamba-UNet</th><td>0.8106</td><td>0.7089</td><td>0.8477</td><td>0.7487</td><td>0.8754</td><td>0.7901</td></tr>
+                <tr class="group-start"><th scope="row">PFENet</th><td>0.8358</td><td>0.7442</td><td>0.8684</td><td>0.7828</td><td>0.8996</td><td>0.8240</td></tr>
+                <tr><th scope="row">SSP</th><td>0.8604</td><td>0.7729</td><td>0.8843</td><td>0.7934</td><td>0.8744</td><td>0.7823</td></tr>
+                <tr><th scope="row">HMNet</th><td>0.8772</td><td>0.7911</td><td>0.9085</td><td>0.8361</td><td>0.9180</td><td>0.8523</td></tr>
+                <tr class="group-start"><th scope="row">Cross Teaching</th><td>0.8967</td><td>0.8219</td><td>0.9037</td><td>0.8315</td><td>0.9050</td><td>0.8346</td></tr>
+                <tr><th scope="row">Semi-Mamba-UNet</th><td>0.8839</td><td>0.8034</td><td>0.9127</td><td>0.8389</td><td>0.9300</td><td>0.8727</td></tr>
+                <tr><th scope="row">FixMatch</th><td>0.8772</td><td>0.7998</td><td>0.9207</td><td>0.8584</td><td>0.9292</td><td>0.8713</td></tr>
+                <tr><th scope="row">UniMatchV2</th><td class="second">0.9124</td><td class="second">0.8460</td><td class="second">0.9244</td><td class="second">0.8653</td><td class="second">0.9348</td><td class="second">0.8810</td></tr>
+                <tr class="group-start ours"><th scope="row" class="best">1S-MambaMatch</th><td class="best">0.9229</td><td class="best">0.8612</td><td class="best">0.9427</td><td class="best">0.8936</td><td class="best">0.9452</td><td class="best">0.8982</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Table 4 — PH2: DSC and IoU at 10%, 25% and 50% labeled data (number of labeled samples in parentheses). <strong>Bold</strong>: best. <em>Italic</em>: second best.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+        <p class="section-lead has-text-centered">
+          Predictions stay coherent under low label ratios and difficult lesions (hair, low contrast, irregular borders).
+        </p>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig6_isic_qual.png" width="1972" height="1723" loading="lazy" alt="Figure 6: Qualitative comparison on ISIC 2018">
+          <figcaption>Fig. 6 — Qualitative comparison on ISIC 2018 (10% / 25% / 50% labels).</figcaption>
+        </figure>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig7_ph2_qual.png" width="1972" height="1723" loading="lazy" alt="Figure 7: Qualitative comparison on PH2">
+          <figcaption>Fig. 7 — Qualitative comparison on PH2 (10% / 25% / 50% labels).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Efficiency</h2>
+        <p class="section-lead has-text-centered">
+          Compact footprint for a <code>3×192×256</code> input: <strong>3.686M</strong> params, <strong>3.527G</strong> FLOPs,
+          <strong>26.88&nbsp;ms</strong> (~37 FPS), <strong>79.5&nbsp;MB</strong> peak VRAM.
+        </p>
+
+        <figure class="table-figure figure-narrow">
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">Params ↓</th><th scope="col">FLOPs ↓</th><th scope="col">Inference time ↓</th><th scope="col">Peak memory ↓</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">U-Net</th><td>36.17M</td><td>36.17G</td><td>25.86&nbsp;ms</td><td>246.9&nbsp;MB</td></tr>
+                <tr><th scope="row">Mamba-UNet</th><td>35.86M</td><td>7.483G</td><td>39.27&nbsp;ms</td><td>209.2&nbsp;MB</td></tr>
+                <tr class="group-start"><th scope="row">PFENet</th><td>25.17M</td><td>86.98G</td><td>21.36&nbsp;ms</td><td>152.6&nbsp;MB</td></tr>
+                <tr><th scope="row">SSP</th><td>8.667M</td><td>18.65G</td><td>20.19&nbsp;ms</td><td class="second">84.0&nbsp;MB</td></tr>
+                <tr><th scope="row">HMNet</th><td>34.20M</td><td>153.2G</td><td>66.80&nbsp;ms</td><td>469.9&nbsp;MB</td></tr>
+                <tr class="group-start"><th scope="row">Cross Teaching</th><td>40.24M</td><td class="second">5.236G</td><td>16.91&nbsp;ms</td><td>206.1&nbsp;MB</td></tr>
+                <tr><th scope="row">Semi-Mamba-UNet</th><td>35.86M</td><td>7.483G</td><td>39.27&nbsp;ms</td><td>209.2&nbsp;MB</td></tr>
+                <tr><th scope="row">FixMatch</th><td class="second">5.910M</td><td>12.40G</td><td class="best">15.16&nbsp;ms</td><td>124.4&nbsp;MB</td></tr>
+                <tr><th scope="row">UniMatchV2</th><td>24.51M</td><td>27.53G</td><td class="second">15.56&nbsp;ms</td><td>147.7&nbsp;MB</td></tr>
+                <tr class="group-start ours"><th scope="row" class="best">1S-MambaMatch</th><td class="best">3.686M</td><td class="best">3.527G</td><td>26.88&nbsp;ms</td><td class="best">79.5&nbsp;MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Table 2 — Inference efficiency for a 3×192×256 input. <strong>Bold</strong>: best. <em>Italic</em>: second best.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="bibtex">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <pre class="bibtex"><code>@article{nguyen20261smambamatch,
+  title   = {1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation},
+  author  = {Nguyen, Viet-Thanh and Truong, Gia-Bao and Pham, Van-Truong and Tran, Thi-Thao},
+  journal = {Biomedical Signal Processing and Control},
+  volume  = {119},
+  pages   = {109875},
+  year    = {2026},
+  doi     = {10.1016/j.bspc.2026.109875},
+  publisher = {Elsevier}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>
+        Project page for
+        <a href="https://doi.org/10.1016/j.bspc.2026.109875" target="_blank" rel="noopener">1S-MambaMatch</a>
+        ·
+        <a href="https://github.com/vietthanh2710/1S-MambaMatch" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-note">
+        Figures reproduced from the paper for non-commercial academic presentation.
+        Full text available via the DOI link (publisher copyright).
+      </p>
+    </div>
+  </footer>
+
+  <script src="static/js/flowkit.js"></script>
+  <script src="static/js/flow-ssl.js"></script>
+  <script src="static/js/flow-mivss.js"></script>
+</body>
+</html>
